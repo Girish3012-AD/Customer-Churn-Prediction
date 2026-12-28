@@ -1,4 +1,4 @@
-# Customer Churn Analytics - End-to-End MLOps Project
+# Customer Churn Prediction & Retention Analytics
 
 [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org)
 [![ML](https://img.shields.io/badge/ML-Scikit--Learn-orange.svg)](https://scikit-learn.org)
@@ -6,193 +6,141 @@
 [![Dashboard](https://img.shields.io/badge/Dashboard-Streamlit-red.svg)](https://streamlit.io)
 [![ROC-AUC](https://img.shields.io/badge/ROC--AUC-0.86-brightgreen.svg)](#)
 
-## 🎯 Project Overview
+> 🚀 Live Demo: [Add Streamlit Cloud URL here]
 
- **Customer Churn Prediction & Retention Analytics** system for Telecom businesses. This end-to-end ML project demonstrates industry-standard practices from data generation to deployment, monitoring, and testing.
+## Executive Summary
 
+This end-to-end analytics project uses a SQLite relational model and SQL feature engineering to prepare 5,000 customer records for churn prediction. XGBoost with SHAP explainability and K-Means segmentation identify at-risk customers and actionable retention segments, while BI exports, a Streamlit dashboard, and FastAPI enable analyst and stakeholder workflows.
 
+## Key Results & Business Impact
 
----
+### Model Performance
 
-## ✨ Features
+| Metric | Test-Set Value |
+|--------|----------------|
+| Accuracy | **81%** |
+| ROC-AUC | **0.86** |
+| Precision | **76%** |
+| Recall | **71%** |
+| F1-Score | **73%** |
 
-✅ **Synthetic Data Generation**: 5,000 customers with 12 months of realistic behavior  
-✅ **Relational Database**: Multi-table SQLite with optimized indexes  
-✅ **Feature Engineering**: SQL aggregations + interaction features + log transforms  
-✅ **Model Comparison**: Logistic Regression, Random Forest, GBM, XGBoost  
-✅ **Production Pipeline**: Scikit-learn pipeline preventing data leakage  
-✅ **Explainability**: SHAP values + global feature importance  
-✅ **Customer Segmentation**: K-Means clustering (k=4) on behavioral features  
-✅ **Retention Strategy**: Rule-based recommendation engine  
-✅ **REST API**: FastAPI with Pydantic validation  
-✅ **Web Dashboard**: Multi-page Streamlit app with analytics  
-✅ **BI Integration**: Tableau/Power BI ready dataset + KPI definitions  
-✅ **MLOps**: Drift detection (PSI), baseline monitoring  
-✅ **Testing**: Pytest suite (data quality, API, model inference)  
-✅ **Documentation**: Comprehensive architecture, business, ML docs  
+### Top 5 Churn Drivers
 
----
+1. `failed_payments_30d`
+2. `total_sessions_30d`
+3. `auto_renew`
+4. `avg_session_minutes_30d`
+5. `support_tickets_30d`
 
-## 🚀 Quick Start
+### Simulated Business Estimates
 
-### 1. Setup
+> **Important transparency note:** The following ROI and revenue figures are **simulated / modeled business estimates based on a synthetic dataset of 5,000 customers**:
+
+- Revenue at risk: **₹4.5M**
+- Monthly loss: **₹659K**
+- Projected annual savings: **₹1.82M**
+- Net savings: **₹804K**
+- Modeled ROI: **9.5x**
+
+These estimates reflect scenario assumptions, not audited financial outcomes.
+
+## Dashboard & Visual Previews
+
+### Existing Analysis Visualizations
+
+![ROC Curve](outputs/plots/roc_curve.png)
+
+![Confusion Matrix](outputs/plots/confusion_matrix_t50.png)
+
+![Feature Importance](outputs/plots/feature_importance.png)
+
+![Global Feature Importance](outputs/plots/global_feature_importance.png)
+
+### Streamlit Dashboard
+
+<!-- Add docs/assets/streamlit_dashboard.png -->
+
+### BI Dashboard
+
+<!-- Add docs/assets/bi_dashboard.png -->
+
+> The BI preview should replace this placeholder after exporting a Power BI or Tableau dashboard screenshot.
+
+## Tech Stack
+
+| Area | Technologies |
+|------|--------------|
+| Data & SQL | Python, pandas, NumPy, SQLite |
+| Machine Learning | scikit-learn, XGBoost, SHAP |
+| Deployment | FastAPI, Uvicorn, Pydantic, Streamlit |
+| Visualization & BI | matplotlib, Plotly, Tableau / Power BI |
+| Monitoring & Testing | PSI drift detection, pytest |
+
+## Dataset & SQL Pipeline
+
+- Six SQLite tables: `customers`, `subscriptions`, `transactions`, `app_events_daily`, `support_tickets`, and `churn_labels`
+- SQL aggregations produce the 30-day behavioral features used in the ML dataset
+- ML dataset contains **17 features** plus the target variable
+- Synthetic customer base: **5,000 customers**
+- Overall churn rate: approximately **22%**
+- Key engineered features include `failed_payments_30d`, `total_sessions_30d`, `auto_renew`, `avg_session_minutes_30d`, and `support_tickets_30d`
+
+The pipeline generates a relational database, builds an analysis-ready dataset, compares models, explains predictions, segments customers, and exports BI-ready outputs.
+
+## Quick Start Guide
+
+### 1. Create an environment and install dependencies
+
 ```bash
-# Install dependencies
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 2. Run Full Pipeline
+### 2. Build the SQLite database and ML dataset
+
 ```bash
-# Generate data & build ML dataset
 python generate_dataset.py
 python src/db_setup.py
 python src/load_to_sqlite.py
 python src/build_final_dataset.py
+```
 
-# Train model
+### 3. Train and explain the model
+
+```bash
 python src/preprocess.py
 python src/train_models.py
 python src/explain.py
 ```
 
-### 3. Launch API
+### 4. Generate customer segments and BI exports
+
 ```bash
-pip install -r requirements_api.txt
-uvicorn app.main:app --reload
+python src/segmentation.py
+python src/retention_strategy.py
+python src/build_bi_dataset.py
 ```
 
-### 4. Launch Dashboard
+### 5. Launch the API
+
+```bash
+pip install -r requirements_api.txt
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### 6. Launch Streamlit
+
 ```bash
 pip install -r requirements_streamlit.txt
 streamlit run streamlit_app/Home.py
 ```
 
----
+## API Usage
 
-## 📁 Project Structure
+The API exposes single and batch prediction endpoints. API documentation is available at `http://localhost:8000/docs` while the server is running.
 
-```
-churn_project/
-├── data/
-│   ├── raw/              # Generated CSV files (customers, transactions, events)
-│   └── processed/        # Cleaned datasets
-├── src/                  # Core Python modules
-│   ├── config.py
-│   ├── db_setup.py
-│   ├── load_to_sqlite.py
-│   ├── build_features_sql.py
-│   ├── build_final_dataset.py
-│   ├── eda_utils.py
-│   ├── data_quality_checks.py
-│   ├── preprocess.py
-│   ├── features.py
-│   ├── train_models.py
-│   ├── evaluate.py
-│   ├── explain.py
-│   ├── segmentation.py
-│   ├── retention_strategy.py
-│   ├── data_contract.py
-│   └── build_bi_dataset.py
-├── outputs/
-│   ├── models/           # best_model.pkl
-│   ├── plots/            # ROC, confusion matrix, feature importance
-│   ├── eda_report.txt
-│   ├── metrics.json
-│   ├── customer_scores.csv
-│   ├── segments.csv
-│   └── retention_actions.csv
-├── app/                  # FastAPI
-│   ├── main.py
-│   ├── schemas.py
-│   └── utils.py
-├── streamlit_app/        # Streamlit Dashboard
-│   ├── Home.py
-│   └── pages/
-│       ├── 1_Single_Prediction.py
-│       ├── 2_Batch_Prediction.py
-│       └── 3_Analytics_Dashboard.py
-├── bi/                   # Business Intelligence
-│   ├── tableau_ready_dataset.csv
-│   ├── churn_kpis.md
-│   └── dashboard_wireframe.md
-├── monitoring/           # MLOps Monitoring
-│   ├── monitor.py
-│   ├── drift.py
-│   ├── baseline_stats.json
-│   └── drift_report.txt
-├── tests/                # Pytest Suite
-│   ├── test_data_quality.py
-│   ├── test_api.py
-│   └── test_model_inference.py
-├── docs/                 # Documentation
-│   ├── architecture.md
-│   ├── business_summary.md
-│   ├── ml_summary.md
-│   ├── testing_guide.md
-│   └── results.md
-├── churn.db              # SQLite database
-├── requirements.txt      # Core dependencies
-├── requirements_api.txt
-├── requirements_streamlit.txt
-├── requirements_test.txt
-└── README.md
-```
-
----
-
-## 📊 Dataset
-
-### Raw Tables (SQLite)
-- **customers**: Demographics (5,000 rows)
-- **subscriptions**: Subscription lifecycle
-- **transactions**: Payment history (60K+ rows)
-- **app_events_daily**: Daily app usage (1.8M+ rows)
-- **support_tickets**: Customer support interactions
-- **churn_labels**: Ground truth churn flags
-
-### ML Dataset (17 features)
-```
-customer_id, plan_type, monthly_price, age, gender, location, 
-device_type, acquisition_channel, auto_renew, 
-total_sessions_30d, avg_session_minutes_30d, total_crashes_30d, 
-failed_payments_30d, total_amount_success_30d, 
-support_tickets_30d, avg_resolution_time_30d, 
-churn
-```
-
-**Churn Rate**: ~22% (realistic for SaaS/OTT)
-
----
-
-## 🤖 ML Pipeline
-
-### Training Flow
-1. `generate_dataset.py` → data/raw/*.csv
-2. `src/db_setup.py` → churn.db
-3. `src/load_to_sqlite.py` → CSV → DB
-4. `src/build_final_dataset.py` → outputs/final_churn_dataset.csv
-5. `src/preprocess.py` → outputs/cleaned_dataset.csv
-6. `src/train_models.py` → outputs/models/best_model.pkl
-7. `src/explain.py` → outputs/customer_scores.csv
-8. `src/segmentation.py` → outputs/segments.csv
-9. `src/retention_strategy.py` → outputs/retention_actions.csv
-
-### Models Compared
-- Logistic Regression (baseline)
-- Random Forest
-- Gradient Boosting
-- **XGBoost** (best: 81% acc, 0.86 ROC-AUC)
-
----
-
-## 🔌 API Usage
-
-### Start Server
-```bash
-uvicorn app.main:app --reload --port 8000
-```
-
-### Single Prediction
 ```bash
 curl -X POST http://localhost:8000/predict \
   -H "Content-Type: application/json" \
@@ -216,7 +164,8 @@ curl -X POST http://localhost:8000/predict \
   }'
 ```
 
-**Response**:
+Example response:
+
 ```json
 {
   "customer_id": "C001",
@@ -226,244 +175,70 @@ curl -X POST http://localhost:8000/predict \
 }
 ```
 
-See [`README_API.md`](README_API.md) for full documentation.
+See [`README_API.md`](README_API.md) for endpoint details and [`README_STREAMLIT.md`](README_STREAMLIT.md) for dashboard setup.
 
----
+## Testing, Monitoring & BI Integration
 
-## 📱 Streamlit Dashboard
+### Run tests
 
 ```bash
-streamlit run streamlit_app/Home.py
+pip install -r requirements_test.txt
+pytest tests/ -v
 ```
 
-**Pages**:
-1. **Home**: Project overview & features
-2. **Single Prediction**: Form-based prediction with live API calls
-3. **Batch Prediction**: CSV upload → predictions → download results
-4. **Analytics Dashboard**: Interactive churn insights (Plotly charts)
+### Generate a monitoring baseline
 
-See [`README_STREAMLIT.md`](README_STREAMLIT.md) for details.
-
----
-
-## 📈 BI Integration
-
-### Generate BI Dataset
-```bash
-python src/build_bi_dataset.py
-```
-
-**Output**: `bi/tableau_ready_dataset.csv`
-
-**Docs**: 
-- [`bi/churn_kpis.md`](bi/churn_kpis.md) - KPI definitions
-- [`bi/dashboard_wireframe.md`](bi/dashboard_wireframe.md) - Dashboard design
-
-**Import into**: Tableau, Power BI, Looker
-
----
-
-## 🔍 Monitoring & Drift Detection
-
-### Generate Baseline
 ```bash
 python monitoring/monitor.py
 ```
 
-### Detect Drift (PSI)
+### Detect distribution drift
+
 ```bash
 python monitoring/drift.py
 ```
 
-**Interpretation**:
-- PSI < 0.1: No drift
-- 0.1 ≤ PSI < 0.2: Moderate drift
-- PSI ≥ 0.2: **Retraining recommended**
+- PSI interpretation: `< 0.1` indicates no drift, `0.1–0.2` indicates moderate drift, and `>= 0.2` suggests retraining.
+- BI-ready data is generated to `bi/tableau_ready_dataset.csv`; KPI definitions and the text dashboard wireframe are in [`bi/churn_kpis.md`](bi/churn_kpis.md) and [`bi/dashboard_wireframe.md`](bi/dashboard_wireframe.md).
+- Testing guidance is available in [`docs/testing_guide.md`](docs/testing_guide.md).
 
----
+## Project Structure
 
-## ✅ Testing
-
-### Install Test Dependencies
-```bash
-pip install -r requirements_test.txt
+```text
+churn_project/
+├── app/                 # FastAPI application
+├── bi/                  # BI-ready CSV, KPI definitions, and wireframe
+├── data/                # Raw and processed data
+├── docs/                # Architecture and project documentation
+├── generate_dataset.py
+├── monitoring/          # Baseline and PSI drift monitoring
+├── notebooks/           # EDA, training, and explainability notebooks
+├── outputs/             # Metrics, scores, segments, models, and plots
+├── src/                 # Database, ML pipeline, scoring, and BI modules
+├── streamlit_app/       # Streamlit dashboard
+├── tests/               # Data, API, and model tests
+├── README_API.md
+├── README_STREAMLIT.md
+└── requirements*.txt
 ```
 
-### Run All Tests
-```bash
-pytest tests/ -v
-```
+## Documentation
 
-### Test Categories
-- **Data Quality** (`test_data_quality.py`): Schema, constraints, business rules
-- **API** (`test_api.py`): Endpoint validation (requires API running)
-- **Model** (`test_model_inference.py`): Inference correctness, performance thresholds
+- [`docs/architecture.md`](docs/architecture.md) - system design and data flow
+- [`docs/business_summary.md`](docs/business_summary.md) - business value and use cases
+- [`docs/ml_summary.md`](docs/ml_summary.md) - model methodology and evaluation
+- [`docs/results.md`](docs/results.md) - findings and performance
+- [`docs/testing_guide.md`](docs/testing_guide.md) - test strategy and CI/CD
+- [`docs/project_plan.md`](docs/project_plan.md) - 10-day project plan
 
-### Data Contract Validation
-```bash
-python src/data_contract.py
-```
+## Author
 
-See [`docs/testing_guide.md`](docs/testing_guide.md) for CI/CD integration.
+- **Girish Prakash Mahajan**
+- Email: `prakashmahajan075@gmail.com`
+- LeetCode: [https://leetcode.com/u/GIRISHMAHAJAN/](https://leetcode.com/u/GIRISHMAHAJAN/)
+- GitHub: [https://github.com/Girish3012-AD](https://github.com/Girish3012-AD)
+- LinkedIn / Portfolio: `[Add links here]`
 
----
+## License
 
-## 📚 Documentation
-
-Comprehensive docs in `docs/`:
-
-- **[architecture.md](docs/architecture.md)**: System design, data flow, deployment
-- **[business_summary.md](docs/business_summary.md)**: ROI analysis, use cases, KPIs
-- **[ml_summary.md](docs/ml_summary.md)**: Model methodology, evaluation, tuning
-- **[testing_guide.md](docs/testing_guide.md)**: Pytest usage, test coverage
-- **[results.md](docs/results.md)**: Performance metrics, key findings
-
----
-
-## 🎯 Key Results
-
-### Model Performance (Test Set)
-| Metric | Value |
-|--------|-------|
-| Accuracy | **81%** |
-| ROC-AUC | **0.86** |
-| Precision | **76%** |
-| Recall | **71%** |
-| F1-Score | **73%** |
-
-### Top Churn Drivers
-1. **failed_payments_30d** (25% importance)
-2. **total_sessions_30d** (20%)
-3. **auto_renew** (15%)
-4. **avg_session_minutes_30d** (12%)
-5. **support_tickets_30d** (10%)
-
-### Business Impact
-- **Revenue at Risk**: ₹4.5M (high-risk customers)
-- **Projected Annual Savings**: ₹1.82M (with 30% churn reduction)
-- **ROI**: 9.5x
-- **Precision**: 76% (minimizes wasted retention spend)
-
-See [`docs/results.md`](docs/results.md) for full analysis.
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Language | Python 3.9+ |
-| Data | pandas, numpy, SQLite |
-| ML | scikit-learn, XGBoost |
-| API | FastAPI, Uvicorn, Pydantic |
-| Web App | Streamlit |
-| Visualization | matplotlib, plotly |
-| Testing | pytest |
-| BI | Tableau / Power BI |
-
----
-
-## 📖 10-Day Project Plan
-
-### Day 1: Data Generation & DB Setup ✅
-- Generated 5,000 customers with realistic behavior
-- Created SQLite database with 6 tables
-- Built ML-ready dataset with 30-day aggregations
-
-### Day 2: EDA & Data Cleaning ✅
-- Comprehensive EDA report
-- Data quality checks
-- Outlier capping and missing value imputation
-
-### Day 3: Feature Engineering & Model Training ✅
-- Interaction features and log transforms
-- Trained 4 models with cross-validation
-- F1-based threshold tuning
-
-### Day 4: Explainability & Segmentation ✅
-- SHAP values for local explanations
-- K-Means customer segmentation
-- Rule-based retention strategies
-
-### Day 5: FastAPI Deployment ✅
-- REST API with `/predict` and `/batch_predict`
-- Pydantic validation
-- API documentation
-
-### Day 6: Streamlit Web App ✅
-- Multi-page dashboard
-- Single and batch predictions
-- Interactive analytics
-
-### Day 7: BI Integration ✅
-- BI-ready dataset for Tableau/Power BI
-- KPI definitions
-- Dashboard wireframe
-
-### Day 8: Monitoring & Drift ✅
-- Baseline statistics generation
-- PSI-based drift detection
-- Prediction logging
-
-### Day 9: Testing & QA ✅
-- Pytest test suite (15+ tests)
-- Data contract validation
-- Automated testing guide
-
-### Day 10: Documentation ✅
-- Architecture documentation
-- Business summary with ROI
-- ML technical summary
-- Results and key findings
-
----
-
-## 💼 Business Value
-
-### Problem
-- 22% baseline churn rate
-- 1,100 customers lost monthly
-- ₹659K monthly revenue loss
-
-### Solution
-- Predictive model with 81% accuracy
-- Target high-risk customers (850/month)
-- 30% churn reduction through retention campaigns
-
-### Impact
-- **Annual Revenue Saved**: ₹1.82M
-- **Campaign Cost**: ₹1.02M/year  
-- **Net Savings**: ₹804K/year
-- **ROI**: 9.5x
-
----
-
-## 🚀 Future Enhancements
-
-1. **Real-time Predictions**: Streaming data with Kafka
-2. **A/B Testing**: Test retention strategies
-3. **Automated Retraining**: Trigger retraining on drift
-4. **Advanced Explainability**: LIME, Anchor
-5. **Multi-Model Ensemble**: Combine multiple models
-6. **Customer Lifetime Value**: Predict CLV alongside churn
-
----
-
-## 📄 License
-
-This project is created for educational and portfolio purposes.
-
----
-
-## 👤 Author
-
-**Data Scientist + ML Engineer**  
-Project: Customer Churn & Retention Analytics 
-
----
-
-## 🙏 Acknowledgments
-
-Built with industry best practices in ML engineering, MLOps, and software development.
-
-**Technologies**: Python, scikit-learn, XGBoost, FastAPI, Streamlit, SQLite, Tableau
+Licensed under the [MIT License](LICENSE).
