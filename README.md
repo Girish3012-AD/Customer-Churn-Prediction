@@ -242,3 +242,6 @@ churn_project/
 ## License
 
 Licensed under the [MIT License](LICENSE).
+
+<img width="1797" height="957" alt="Screenshot 2026-12-29 235850" src="https://github.com/user-attachments/assets/ea2e244a-cd2a-4a8d-846d-56765f6f8da3" />
+
