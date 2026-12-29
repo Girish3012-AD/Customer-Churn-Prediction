@@ -34,9 +34,14 @@ st.markdown("""
     }
     .feature-box {
         background-color: #f0f2f6;
+        color: #1f2937;
         border-radius: 10px;
         padding: 20px;
         margin: 10px 0;
+    }
+    .feature-box h3,
+    .feature-box p {
+        color: #1f2937;
     }
 </style>
 """, unsafe_allow_html=True)
