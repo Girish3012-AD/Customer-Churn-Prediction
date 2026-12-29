@@ -245,3 +245,7 @@ Licensed under the [MIT License](LICENSE).
 
 <img width="1797" height="957" alt="Screenshot 2026-12-29 235850" src="https://github.com/user-attachments/assets/ea2e244a-cd2a-4a8d-846d-56765f6f8da3" />
 
+<img width="1548" height="957" alt="Screenshot 2026-12-30 000158" src="https://github.com/user-attachments/assets/5facba86-e8f8-470b-a69c-ec6c05f0b685" />
+<img width="1515" height="933" alt="Screenshot 2026-12-29 235942" src="https://github.com/user-attachments/assets/1ad72fe4-d090-45b2-831c-53b92a0a058c" />
+
+<img width="1516" height="937" alt="Screenshot 2026-12-29 235806" src="https://github.com/user-attachments/assets/ba644cbc-14cf-4a18-a152-0d8d2de22fe0" />
